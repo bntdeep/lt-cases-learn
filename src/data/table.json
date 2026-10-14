@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "intro": "В литовском языке 7 падежей. Отличаются от русского только 2 из них: Местный (указывает на место, месторасположение, нахождение) и Звательный (обращение).",
+    "note": "Транскрипция скана дословно. Порядок окончаний в массивах = порядок типов в types."
+  },
+
+  "numbers": [
+    { "id": "sg", "lt": "Vienaskaita", "ru": "Единственное число", "short": "ед." },
+    { "id": "pl", "lt": "Daugiskaita", "ru": "Множественное число", "short": "мн." }
+  ],
+
+  "cases": [
+    {
+      "id": "nom",
+      "lt": "Vardininkas",
+      "ru": "Именительный",
+      "question": { "ru": "Кто? Что?", "lt": "Kas?" },
+      "prepositions": [],
+      "adjQuestions": {
+        "m": { "ru": "Какой? Какие?", "lt": "Koks? Kokie?" },
+        "f": { "ru": "Какая? Какие?", "lt": "Kokia? Kokios?" }
+      }
+    },
+    {
+      "id": "gen",
+      "lt": "Kilmininkas",
+      "ru": "Родительный",
+      "question": { "ru": "Кого? Чего?", "lt": "Ko?" },
+      "prepositions": [
+        { "lt": "ant", "ru": "на" },
+        { "lt": "aukščiau", "ru": "выше" },
+        { "lt": "be", "ru": "без" },
+        { "lt": "dėl", "ru": "из-за, для, по поводу" },
+        { "lt": "iki", "ru": "до" },
+        { "lt": "iš", "ru": "от, из" },
+        { "lt": "nuo", "ru": "от" },
+        { "lt": "po", "ru": "после, через" },
+        { "lt": "prie", "ru": "при, возле" },
+        { "lt": "už", "ru": "за (объектом)" },
+        { "lt": "virš", "ru": "над" },
+        { "lt": "žemiau", "ru": "ниже" },
+        { "lt": "link", "ru": "к, в сторону" },
+        { "lt": "tarp", "ru": "между" },
+        { "lt": "šalia", "ru": "рядом, около", "handwritten": true }
+      ],
+      "adjQuestions": {
+        "m": { "ru": "Какого? Каких?", "lt": "Kokio? Kokių?" },
+        "f": { "ru": "Какой? Каких?", "lt": "Kokios? Kokių?" }
+      }
+    },
+    {
+      "id": "dat",
+      "lt": "Naudininkas",
+      "ru": "Дательный",
+      "question": { "ru": "Кому? Чему?", "lt": "Kam?" },
+      "prepositions": [],
+      "adjQuestions": {
+        "m": { "ru": "Какому? Каким?", "lt": "Kokiam? Kokiems?" },
+        "f": { "ru": "Какой? Каким?", "lt": "Kokiai? Kokioms?" }
+      }
+    },
+    {
+      "id": "acc",
+      "lt": "Galininkas",
+      "ru": "Винительный",
+      "question": { "ru": "Кого? Что?", "lt": "Ką?" },
+      "prepositions": [
+        { "lt": "apie", "ru": "о" },
+        { "lt": "į", "ru": "в, на" },
+        { "lt": "pagal, palei", "ru": "вдоль, по" },
+        { "lt": "prieš", "ru": "против, напротив" },
+        { "lt": "už", "ru": "за, по причине" },
+        { "lt": "per", "ru": "через, сквозь" },
+        { "lt": "pro", "ru": "мимо" }
+      ],
+      "adjQuestions": {
+        "m": { "ru": "Какого? Каких?", "lt": "Kokį? Kokius?" },
+        "f": { "ru": "Какую? Каких?", "lt": "Kokią? Kokias?" }
+      }
+    },
+    {
+      "id": "ins",
+      "lt": "Įnagininkas",
+      "ru": "Творительный (Инструментальный)",
+      "question": { "ru": "Кем? Чем?", "lt": "Kuo?" },
+      "prepositions": [
+        { "lt": "po", "ru": "под" },
+        { "lt": "su", "ru": "с" },
+        { "lt": "sulig", "ru": "с, наравне с" }
+      ],
+      "adjQuestions": {
+        "m": { "ru": "Каким? Какими?", "lt": "Kokiu? Kokiais?" },
+        "f": { "ru": "Какой? Какими?", "lt": "Kokia? Kokiomis?" }
+      }
+    },
+    {
+      "id": "loc",
+      "lt": "Vietininkas",
+      "ru": "Предложный (Местный)",
+      "question": { "ru": "Где? В ком? В чём?", "lt": "Kur? Kame?" },
+      "prepositions": [],
+      "adjQuestions": {
+        "m": { "ru": "В каком? В каких?", "lt": "Kokiame? Kokiuose?" },
+        "f": { "ru": "В какой? В каких?", "lt": "Kokioje? Kokiose?" }
+      }
+    },
+    {
+      "id": "voc",
+      "lt": "Šauksmininkas",
+      "ru": "Звательный (обращение)",
+      "question": { "ru": "Кто?", "lt": "Kas?" },
+      "prepositions": [],
+      "adjQuestions": null
+    }
+  ],
+
+  "noun": {
+    "title": { "ru": "Существительные", "lt": "Daiktavardžiai" },
+    "genders": [
+      { "id": "m", "ru": "Мужской род", "lt": "Vyriška" },
+      { "id": "f", "ru": "Женский род", "lt": "Moteriška" }
+    ],
+    "types": [
+      { "id": "m-as", "gender": "m", "label": "-as" },
+      { "id": "m-ias", "gender": "m", "label": "-ias" },
+      { "id": "m-is", "gender": "m", "label": "-is" },
+      { "id": "m-ys", "gender": "m", "label": "-ys" },
+      { "id": "m-us", "gender": "m", "label": "-us" },
+      { "id": "m-uo", "gender": "m", "label": "-uo", "hint": "вставка -en- (vanduo → vandens)" },
+      { "id": "f-a", "gender": "f", "label": "-(i)a" },
+      { "id": "f-e", "gender": "f", "label": "-ė" },
+      { "id": "f-is", "gender": "f", "label": "-is" },
+      { "id": "f-uo", "gender": "f", "label": "-uo*", "hint": "вставка -er- (sesuo → sesers)" }
+    ],
+    "endings": {
+      "nom": {
+        "sg": ["-as", "-ias", "-is", "-ys", "-us", "-uo", "-(i)a", "-ė", "-is", "-uo*"],
+        "pl": ["-ai", "-iai", "-iai", "-iai", "-ūs", "-en-ys", "-(i)os", "-ės", "-ys", "-er-ys"]
+      },
+      "gen": {
+        "sg": ["-o", "-io", "-io", "-io", "-aus", "-en-s", "-(i)os", "-ės", "-ies", "-er-s"],
+        "pl": ["-ų", "-ių", "-ių", "-ių", "-ų", "-en-ų", "-(i)ų", "-ių", "-ių/-ų", "-er-ų"]
+      },
+      "dat": {
+        "sg": ["-ui", "-iui", "-iui", "-iui", "-ui", "-en-iui", "-(i)ai", "-ei", "-iai", "-er-iai"],
+        "pl": ["-ams", "-iams", "-iams", "-iams", "-ums", "-en-ims", "-(i)oms", "-ėms", "-ims", "-er-ims"]
+      },
+      "acc": {
+        "sg": ["-ą", "-ią", "-į", "-į", "-ų", "-en-į", "-(i)ą", "-ę", "-į", "-er-į"],
+        "pl": ["-us", "-ius", "-ius", "-ius", "-us", "-en-is", "-(i)as", "-es", "-is", "-er-is"]
+      },
+      "ins": {
+        "sg": ["-u", "-iu", "-iu", "-iu", "-umi", "-en-iu", "-(i)a", "-e", "-imi", "-er-imi"],
+        "pl": ["-ais", "-iais", "-iais", "-iais", "-umis", "-en-imis", "-(i)omis", "-ėmis", "-imis", "-er-imis"]
+      },
+      "loc": {
+        "sg": ["-e", "-yje", "-yje", "-yje", "-uje", "-en-yje", "-(i)oje", "-ėje", "-yje", "-er-yje"],
+        "pl": ["-uose", "-iuose", "-iuose", "-iuose", "-uose", "-en-yse", "-(i)ose", "-ėse", "-yse", "-er-yse"]
+      },
+      "voc": {
+        "sg": ["-e", "-i, -y", "-i", "-y", "-au", "-en-ie", "-(i)a", "-e", "-ie", "-er-ie"],
+        "pl": ["-ai", "-iai", "-iai", "-iai", "-ūs", "-en-ys", "-(i)os", "-ės", "-ys", "-er-ys"]
+      }
+    }
+  },
+
+  "adj": {
+    "title": { "ru": "Прилагательные", "lt": "Būdvardžiai" },
+    "genders": [
+      { "id": "m", "ru": "Мужской род", "lt": "Vyriška" },
+      { "id": "f", "ru": "Женский род", "lt": "Moteriška" }
+    ],
+    "types": [
+      { "id": "m-as", "gender": "m", "label": "-(i)as", "example": { "lt": "geras", "ru": "хороший" } },
+      { "id": "m-is", "gender": "m", "label": "-is", "example": { "lt": "medinis", "ru": "деревянный" }, "hint": "тип -inis" },
+      { "id": "m-us", "gender": "m", "label": "-us", "example": { "lt": "gražus", "ru": "красивый" } },
+      { "id": "f-a", "gender": "f", "label": "-(i)a", "example": { "lt": "gera", "ru": "хорошая" } },
+      { "id": "f-e", "gender": "f", "label": "-ė", "example": { "lt": "medinė", "ru": "деревянная" } },
+      { "id": "f-i", "gender": "f", "label": "-i", "example": { "lt": "graži", "ru": "красивая" } }
+    ],
+    "endings": {
+      "nom": {
+        "sg": ["-(i)as", "-is", "-us", "-(i)a", "-ė", "-i"],
+        "pl": ["-i", "-iai", "-ūs", "-(i)os", "-ės", "-ios"]
+      },
+      "gen": {
+        "sg": ["-(i)o", "-io", "-aus", "-(i)os", "-ės", "-ios"],
+        "pl": ["-(i)ų", "-ių", "-ių", "-(i)ų", "-ių", "-ių"]
+      },
+      "dat": {
+        "sg": ["-(i)am", "-iam", "-iam", "-(i)ai", "-ei", "-iai"],
+        "pl": ["-iems", "-iams", "-iems", "-(i)oms", "-ėms", "-ioms"]
+      },
+      "acc": {
+        "sg": ["-(i)ą", "-į", "-ų", "-(i)ą", "-ę", "-ią"],
+        "pl": ["-(i)us", "-ius", "-ius", "-(i)as", "-es", "-ias"]
+      },
+      "ins": {
+        "sg": ["-(i)u", "-iu", "-iu", "-(i)a", "-e", "-ia"],
+        "pl": ["-(i)ais", "-iais", "-iais", "-(i)omis", "-ėmis", "-iomis"]
+      },
+      "loc": {
+        "sg": ["-(i)ame", "-iame", "-iame", "-(i)oje", "-ėje", "-ioje"],
+        "pl": ["-(i)uose", "-iuose", "-iuose", "-(i)ose", "-ėse", "-iose"]
+      }
+    }
+  }
+}
