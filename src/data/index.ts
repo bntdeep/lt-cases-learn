@@ -1,15 +1,12 @@
-import type { CaseId, DrillFile, TableData } from '../types';
+import type { CaseId, DrillFile, TableData, WordSet } from '../types';
 import { CASE_IDS } from '../types';
 import tableJson from './table.json';
-import policyJson from './policy.json';
+import wordsJson from './words.json';
 
 export const table = tableJson as unknown as TableData;
 
-/**
- * Типы, где в языке слишком мало слов, чтобы не повторяться (см. .agent-context/decisions.md).
- * Ключ: «категория:тип» или «категория:тип:число». Значение — причина.
- */
-export const limitedPool: Record<string, string> = policyJson.limitedPool;
+/** Сквозные слова: по одному на тип, во всех падежах одни и те же. */
+export const words = wordsJson as unknown as WordSet;
 
 // Новый файл src/data/drills/<падеж>.json подхватывается автоматически.
 const modules = import.meta.glob<DrillFile>('./drills/*.json', { eager: true, import: 'default' });

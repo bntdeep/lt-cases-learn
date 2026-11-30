@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { drills, limitedPool, table } from '../src/data';
+import { drills, table, words } from '../src/data';
 import { buildRows } from '../src/lib/rows';
-import { validateDrills, validateTable } from '../src/lib/validate';
+import { validateDrills, validateTable, validateWords } from '../src/lib/validate';
 import { CASE_IDS } from '../src/types';
 
 function format(issues: { level: string; where: string; message: string }[]): string {
@@ -21,31 +21,22 @@ describe('таблица окончаний', () => {
   });
 });
 
-describe('дриллы', () => {
-  const issues = validateDrills(table, drills, limitedPool);
+describe('сквозные слова и дриллы', () => {
+  const issues = [...validateDrills(table, drills), ...validateWords(table, words)];
 
-  it('все клетки покрыты, формы выводятся, слова не повторяются (кроме бедных типов)', () => {
+  it('все типы покрыты, формы выводятся во всех падежах', () => {
     const errors = issues.filter((i) => i.level === 'error');
     expect(errors, `\n${format(errors)}`).toEqual([]);
   });
 
-  it('предупреждения — только повторы в типах из policy.json и явно известные ручные формы', () => {
+  it('предупреждений нет: ручных форм в данных быть не должно', () => {
     const warns = issues.filter((i) => i.level === 'warn');
-    const repeats = warns.filter((w) => /допустимо/.test(w.message));
-    const manual = warns.filter((w) => /ручная форма|ручной/.test(w.message));
-    const other = warns.filter((w) => !repeats.includes(w) && !manual.includes(w));
-    expect(other, `\n${format(other)}`).toEqual([]);
-    // Каждая ручная форма — осознанное решение: добавляя новую, обновите этот список.
-    expect(manual.map((w) => w.where)).toEqual([]);
-    // Повторяются слова только в типах из policy.json.
-    for (const w of repeats) expect(Object.keys(limitedPool)).toContain(w.where);
+    expect(warns, `\n${format(warns)}`).toEqual([]);
   });
 
   it('число строк: 20 сущ. на падеж + 12 прил. (кроме звательного)', () => {
     for (const id of CASE_IDS) {
-      const file = drills[id];
-      expect(file, id).toBeDefined();
-      const rows = buildRows(table, file!);
+      const rows = buildRows(table, words, id);
       const nouns = rows.filter((r) => r.category === 'noun').length;
       const adjs = rows.filter((r) => r.category === 'adj').length;
       expect(nouns, `${id} сущ.`).toBe(20);

@@ -52,7 +52,7 @@ export interface TableData {
 }
 
 /**
- * Слово дрилла: одно на тип в рамках падежа — оно стоит и в строке ед., и в строке мн. числа.
+ * Слово дрилла: одно на тип (колонку таблицы) — сквозное для всех падежей, стоит и в строке ед., и в строке мн. числа.
  * Всё, кроме w и ru, — редкие исключения.
  */
 export interface DrillWord {
@@ -79,6 +79,10 @@ export interface DrillFile {
   case: CaseId;
   /** Короткое пояснение падежа — показывается в шапке страницы. */
   intro: string;
+}
+
+/** Сквозные слова: по одному на тип, одни и те же во всех падежах (src/data/words.json). */
+export interface WordSet {
   noun: DrillCells;
-  adj?: DrillCells;
+  adj: DrillCells;
 }

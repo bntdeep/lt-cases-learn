@@ -1,8 +1,12 @@
 import { h } from '../dom';
-import { table } from '../data';
+import { table, words } from '../data';
+import { buildRow } from '../lib/rows';
+import type { TableView } from '../lib/tableView';
 import { caseStats } from '../lib/stats';
+import { orderedCases, setCaseOrder } from '../lib/caseOrder';
 import { caseHref } from '../router';
-import type { Category, CaseInfo, NumberId, Question, TypeInfo } from '../types';
+import { enableReorder } from './dragReorder';
+import type { Category, CaseInfo, NumberId, TypeInfo } from '../types';
 
 interface Col {
   category: Category;
@@ -33,37 +37,11 @@ function columns(): Col[] {
   return cols;
 }
 
-const q = (x: Question) => [h('b', null, x.ru), ' ', h('span', { class: 'lt' }, x.lt)];
-
 function colClass(col: Col): string {
   return `${col.groupStart ? 'gs ' : ''}${col.catStart ? 'cs ' : ''}g-${col.type.gender}`;
 }
 
-function bandCells(info: CaseInfo) {
-  const prepositions = info.prepositions.map((p) =>
-    h(
-      'span',
-      { class: `prep${p.handwritten ? ' hw' : ''}`, title: p.handwritten ? 'Дописано от руки на скане' : undefined },
-      h('b', null, p.lt),
-      ' ',
-      p.ru,
-    ),
-  );
-  const noun = h(
-    'td',
-    { class: 'band', colspan: 11 },
-    h('div', { class: 'band-q' }, q(info.question)),
-    prepositions.length > 0 && h('div', { class: 'preps' }, prepositions),
-  );
-  if (!info.adjQuestions) return [noun, h('td', { class: 'band none', colspan: 6 }, '—')];
-  return [
-    noun,
-    h('td', { class: 'band cs g-m', colspan: 3 }, q(info.adjQuestions.m)),
-    h('td', { class: 'band gs g-f', colspan: 3 }, q(info.adjQuestions.f)),
-  ];
-}
-
-function endingCells(info: CaseInfo, num: NumberId, cols: Col[]) {
+function endingCells(info: CaseInfo, num: NumberId, cols: Col[], view: TableView) {
   const cells: HTMLElement[] = [];
   for (const col of cols) {
     const cell = table[col.category].endings[info.id]?.[num]?.[table[col.category].types.indexOf(col.type)];
@@ -74,7 +52,13 @@ function endingCells(info: CaseInfo, num: NumberId, cols: Col[]) {
       }
       continue;
     }
-    cells.push(h('td', { class: colClass(col), 'data-col': col.key }, cell));
+    const word = words[col.category][col.type.id];
+    if (view === 'words' && word) {
+      const f = buildRow(table, col.category, info.id, col.type.id, num, word).right;
+      cells.push(h('td', { class: `${colClass(col)} wordcell`, 'data-col': col.key }, f.stem, h('b', { class: 'end' }, f.end)));
+    } else {
+      cells.push(h('td', { class: colClass(col), 'data-col': col.key }, cell));
+    }
   }
   return cells;
 }
@@ -93,14 +77,19 @@ function progressChip(id: CaseInfo['id']) {
 }
 
 export interface RefTableOptions {
-  /** full — все падежи с вопросами и предлогами (главный экран); single — только строки одного падежа. */
+  /** full — все падежи, только окончания (главный экран); single — только строки одного падежа. */
   mode: 'full' | 'single';
   caseId?: CaseInfo['id'];
+  /** full: окончания или слова целиком. */
+  view?: TableView;
+  /** full: вызывается, когда пользователь переставил падежи (новый порядок id). */
+  onReorder?: (ids: string[]) => void;
 }
 
-export function renderRefTable({ mode, caseId }: RefTableOptions): HTMLElement {
+export function renderRefTable({ mode, caseId, view = 'endings', onReorder }: RefTableOptions): HTMLElement {
   const cols = columns();
   const full = mode === 'full';
+  const showWords = full && view === 'words';
 
   const head = h(
     'thead',
@@ -108,7 +97,7 @@ export function renderRefTable({ mode, caseId }: RefTableOptions): HTMLElement {
     h(
       'tr',
       null,
-      h('th', { class: 'corner', rowspan: 3, colspan: full ? 2 : 1 }, full ? ['Падеж', h('br'), h('span', { class: 'lt' }, 'Linksnis')] : 'Число'),
+      h('th', { class: 'corner', rowspan: 3, colspan: full ? 2 : 1 }, full ? ['Linksnis', h('br'), h('span', { class: 'ru-sub' }, 'Падеж')] : 'Число'),
       CATEGORIES.map((c) =>
         h(
           'th',
@@ -151,7 +140,9 @@ export function renderRefTable({ mode, caseId }: RefTableOptions): HTMLElement {
               .join('; ') || undefined,
           },
           h('span', { class: 'lbl' }, col.type.label),
-          col.type.example && h('span', { class: 'ex' }, col.type.example.lt),
+          showWords
+            ? h('span', { class: 'ex word', title: words[col.category][col.type.id]?.ru }, words[col.category][col.type.id]?.w)
+            : col.type.example && h('span', { class: 'ex' }, col.type.example.lt),
         ),
       ),
     ),
@@ -162,43 +153,53 @@ export function renderRefTable({ mode, caseId }: RefTableOptions): HTMLElement {
     return h('td', { class: 'num', title: n ? `${n.ru} ${n.lt}` : undefined }, n?.short ?? num);
   };
 
-  const bodies = table.cases
+  const bodies = (full ? orderedCases() : table.cases)
     .filter((c) => full || c.id === caseId)
     .map((info) => {
       const href = caseHref(info.id);
       const rowAttrs = (num?: NumberId) => (full ? { 'data-href': caseHref(info.id, num) } : {});
       const rows: HTMLElement[] = [];
 
-      if (full) {
+      const casecell = () =>
+        h(
+          'td',
+          { class: 'casecell', rowspan: 2, title: 'Потяните вверх или вниз, чтобы переставить падеж' },
+          h('span', { class: 'grip', role: 'button', tabindex: 0, 'aria-label': `Переставить падеж ${info.lt} (Alt + стрелки вверх/вниз)` }, '⋮⋮'),
+          h('a', { class: 'case-link', href }, h('span', { class: 'lt-name' }, info.lt), h('span', { class: 'ru-sub' }, info.ru)),
+          progressChip(info.id),
+        );
+      for (const num of ['sg', 'pl'] as NumberId[]) {
         rows.push(
           h(
             'tr',
-            { class: 'band-row', ...rowAttrs() },
-            h(
-              'td',
-              { class: 'casecell', rowspan: 3 },
-              h('a', { class: 'case-link', href }, h('span', { class: 'ru' }, info.ru), h('span', { class: 'lt' }, info.lt)),
-              h('span', { class: 'go' }, 'дрилл →'),
-              progressChip(info.id),
-            ),
-            bandCells(info),
+            { class: `ending-row ${num}`, ...rowAttrs(num) },
+            full && num === 'sg' && casecell(),
+            numberCell(num),
+            endingCells(info, num, cols, full ? view : 'endings'),
           ),
         );
       }
-      for (const num of ['sg', 'pl'] as NumberId[]) {
-        rows.push(h('tr', { class: `ending-row ${num}`, ...rowAttrs(num) }, numberCell(num), endingCells(info, num, cols)));
-      }
-      return h('tbody', { class: 'case', 'data-case': info.id }, rows);
+      return h('tbody', { class: 'case', 'data-case': info.id, 'data-id': info.id }, rows);
     });
 
-  const el = h('table', { class: `ref ${full ? 'ref-full' : 'ref-single'}` }, head, bodies);
+  const el = h('table', { class: `ref ${full ? 'ref-full' : 'ref-single'}${showWords ? ' ref-words' : ''}` }, head, bodies);
 
   if (full) {
     el.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
-      if (target.closest('a')) return; // у ссылки свой переход
+      if (target.closest('a, .grip')) return; // у ссылки свой переход, ручка только для перетаскивания
       const href = target.closest<HTMLElement>('tr[data-href]')?.dataset.href;
       if (href) location.hash = href;
+    });
+    enableReorder({
+      root: el,
+      item: 'tbody.case',
+      handle: '.casecell',
+      touchHandle: '.grip',
+      onChange: (ids) => {
+        setCaseOrder(ids);
+        onReorder?.(ids);
+      },
     });
   }
   return el;

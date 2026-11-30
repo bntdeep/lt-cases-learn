@@ -2,37 +2,65 @@ import { h } from '../dom';
 import { table } from '../data';
 import { statsOf } from '../lib/progress';
 import { allRows } from '../lib/stats';
+import { getTableView, setTableView, type TableView } from '../lib/tableView';
 import { renderRefTable } from './refTable';
+import { settingsMenu } from './settings';
 
 export function renderOverview(): HTMLElement {
   document.title = 'Литовские падежи — таблица и дриллы';
   const total = statsOf(allRows());
 
+  const wrap = h('div', { class: 'table-wrap' });
+  const viewBtns = new Map<TableView, HTMLElement>();
+  const draw = () => {
+    const view = getTableView();
+    wrap.replaceChildren(renderRefTable({ mode: 'full', view }));
+    for (const [v, btn] of viewBtns) btn.setAttribute('aria-pressed', String(v === view));
+  };
+  const seg = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Что показывать в таблице' });
+  for (const [v, label, title] of [
+    ['endings', 'Окончания', 'Только окончания, как на скане'],
+    ['words', 'Слова', 'Сквозные слова целиком: окончание выделено'],
+  ] as [TableView, string, string][]) {
+    const btn = h('button', { class: 'btn toggle', type: 'button', title }, label);
+    btn.addEventListener('click', () => {
+      setTableView(v);
+      draw();
+    });
+    viewBtns.set(v, btn);
+    seg.append(btn);
+  }
+  draw();
+
+  const pct = (n: number) => `${total.total === 0 ? 0 : (n / total.total) * 100}%`;
+  const bar = h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { class: 'seg known', style: `width:${pct(total.known)}` }), h('span', { class: 'seg hard', style: `width:${pct(total.hard)}` }));
+
   return h(
     'main',
     { class: 'page overview' },
+    h('header', { class: 'home-head' }, h('h1', null, 'Литовские падежи'), h('p', { class: 'lead' }, table.meta.intro)),
     h(
-      'header',
-      { class: 'page-head' },
-      h('h1', null, 'Литовские падежи'),
-      h('p', { class: 'lead' }, table.meta.intro),
+      'div',
+      { class: 'overview-bar' },
+      seg,
+      h('span', { class: 'overview-stat' }, h('span', null, 'Знаю ', h('b', null, String(total.known)), ` из ${total.total}`), bar),
+      total.hard > 0 && h('a', { class: 'btn hard-link', href: '#/hard' }, `Повторить трудные: ${total.hard} →`),
+      settingsMenu(),
+    ),
+    wrap,
+    h(
+      'footer',
+      { class: 'page-foot about' },
       h(
         'p',
         { class: 'hint' },
-        'Нажмите на строку падежа — откроется страница дрилла: по одному слову на каждое окончание. ',
+        'Нажмите на строку падежа — откроется страница дрилла: одно и то же слово на каждый тип во всех падежах, вопросы падежа и предлоги. Переключатель «Окончания / Слова» над таблицей показывает либо только окончания, либо слова целиком. ',
+        'Падежи можно переставлять: потяните за название падежа вверх или вниз (с клавиатуры — Alt + ↑/↓ на значке ⋮⋮), порядок запомнится; вернуть исходный можно в настройках ⚙. ',
+        'На страницах дриллов отмечайте строки «знаю / не знаю» — трудные соберутся в отдельную колоду. ',
         'Подсвеченные ',
         h('span', { class: 'hw-demo' }, 'предлоги'),
         ' — то, что дописано от руки на скане.',
       ),
     ),
-    h(
-      'div',
-      { class: 'overview-bar' },
-      h('span', { class: 'stat known' }, 'Знаю ', h('b', null, String(total.known)), ` из ${total.total}`),
-      total.hard > 0
-        ? h('a', { class: 'btn toggle hard-link', href: '#/hard' }, `Повторить трудные: ${total.hard} →`)
-        : h('span', { class: 'hint' }, 'Отмечайте строки «знаю / не знаю» на страницах дриллов — трудные соберутся в отдельную колоду.'),
-    ),
-    h('div', { class: 'table-wrap' }, renderRefTable({ mode: 'full' })),
   );
 }

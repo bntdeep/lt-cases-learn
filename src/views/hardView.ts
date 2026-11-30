@@ -3,6 +3,7 @@ import { caseInfo } from '../data';
 import { getMark, rowKey } from '../lib/progress';
 import { allRows } from '../lib/stats';
 import type { DrillRow } from '../lib/rows';
+import { settingsMenu } from './settings';
 import { MASK_KEY, concealAll, drillTable, flagToggle } from './shared';
 
 /** «Трудные»: все строки с отметкой «не знаю» из всех падежей — колода для повторения. */
@@ -52,7 +53,7 @@ export function renderHard(): HTMLElement {
   });
 
   root.append(
-    h('nav', { class: 'topbar' }, h('a', { class: 'back', href: '#/' }, '← Таблица'), h('div', { class: 'pills' }), h('div', { class: 'tools' }, resetBtn, shuffleBtn, maskToggle)),
+    h('nav', { class: 'topbar' }, h('a', { class: 'back', href: '#/' }, '← Таблица'), h('div', { class: 'pills' }), h('div', { class: 'tools' }, resetBtn, shuffleBtn, maskToggle), settingsMenu()),
     h(
       'header',
       { class: 'hero' },

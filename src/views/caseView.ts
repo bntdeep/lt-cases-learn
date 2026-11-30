@@ -6,6 +6,7 @@ import { rowsOfCase } from '../lib/stats';
 import { caseHref, type Route } from '../router';
 import type { Category, CaseId, NumberId } from '../types';
 import { highlightColumn, renderRefTable } from './refTable';
+import { rerender, settingsMenu } from './settings';
 import { HIDE_KNOWN_KEY, MASK_KEY, concealAll, drillTable, flagToggle, progressSummary, statsFor } from './shared';
 
 const SHORT_RU: Record<CaseId, string> = {
@@ -62,12 +63,30 @@ export function renderCase(route: Extract<Route, { name: 'case' }>): HTMLElement
     ),
   );
 
+  const gear = settingsMenu([
+    {
+      label: `Сбросить отметки: ${info.lt}`,
+      hint: 'Снять «знаю / не знаю» только в этом падеже',
+      danger: true,
+      disabled: () => {
+        const s = statsFor(rows);
+        return s.known + s.hard === 0;
+      },
+      run: () => {
+        if (!confirm(`Сбросить все отметки «знаю / не знаю» для падежа ${info.lt}?`)) return;
+        clearCase(route.id);
+        rerender();
+      },
+    },
+  ]);
+
   const topbar = h(
     'nav',
     { class: 'topbar' },
     h('a', { class: 'back', href: '#/' }, '← Таблица'),
     h('div', { class: 'pills' }, pills),
     h('div', { class: 'tools' }, resetBtn, hideKnownToggle, maskToggle),
+    gear,
   );
 
   // ── шапка падежа ──────────────────────────────────────────────
@@ -98,14 +117,7 @@ export function renderCase(route: Extract<Route, { name: 'case' }>): HTMLElement
 
   // ── прогресс ──────────────────────────────────────────────────
   const summary = progressSummary();
-  const clearBtn = h('button', { class: 'btn ghost small', type: 'button' }, 'Сбросить отметки падежа');
-  clearBtn.addEventListener('click', () => {
-    if (!confirm(`Сбросить все отметки «знаю / не знаю» для падежа ${info.lt}?`)) return;
-    clearCase(route.id);
-    // Проще всего перерисовать страницу: отметки читаются из хранилища при построении строк.
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
-  const progressBlock = h('div', { class: 'progress-row' }, summary.el, clearBtn);
+  const progressBlock = h('div', { class: 'progress-row' }, summary.el);
 
   // ── эталонные окончания этого падежа ──────────────────────────
   const refTable = renderRefTable({ mode: 'single', caseId: route.id });

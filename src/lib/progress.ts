@@ -59,6 +59,11 @@ export function clearCase(caseId: string): void {
   write(data);
 }
 
+/** Сбросить все отметки «знаю / не знаю» во всех падежах. */
+export function clearAll(): void {
+  write({});
+}
+
 export interface Stats {
   known: number;
   hard: number;

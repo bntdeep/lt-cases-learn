@@ -1,4 +1,4 @@
-import type { Category, CaseId, DrillFile, DrillWord, Gender, NumberId, TableData } from '../types';
+import type { Category, CaseId, DrillWord, Gender, NumberId, TableData, WordSet } from '../types';
 import { derive, splitForm } from './endings';
 
 /** Слово, разбитое на основу и подсвечиваемое окончание. */
@@ -78,16 +78,21 @@ export function buildRow(
   };
 }
 
+/** Есть ли у категории этот падеж (у прилагательных нет звательного). */
+export function hasCase(table: TableData, category: Category, caseId: CaseId): boolean {
+  return category === 'noun' || table.cases.find((c) => c.id === caseId)?.adjQuestions != null;
+}
+
 /** Все строки дрилла падежа в порядке показа: существительные → прилагательные, ед. → мн., типы как в таблице. */
-export function buildRows(table: TableData, file: DrillFile): DrillRow[] {
+export function buildRows(table: TableData, words: WordSet, caseId: CaseId): DrillRow[] {
   const rows: DrillRow[] = [];
   for (const category of CATEGORIES) {
-    const cells = category === 'noun' ? file.noun : file.adj;
-    if (!cells) continue;
+    if (!hasCase(table, category, caseId)) continue;
+    const cells = words[category];
     for (const num of NUMBERS) {
       for (const type of table[category].types) {
         const w = cells[type.id];
-        if (w) rows.push(buildRow(table, category, file.case, type.id, num, w));
+        if (w) rows.push(buildRow(table, category, caseId, type.id, num, w));
       }
     }
   }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearCase, getMark, rowKey, setMark, statsOf } from '../src/lib/progress';
+import { clearAll, clearCase, getMark, rowKey, setMark, statsOf } from '../src/lib/progress';
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const store = { ...initial };
@@ -46,6 +46,14 @@ describe('прогресс «знаю / не знаю»', () => {
     clearCase('gen');
     expect(getMark(g)).toBeUndefined();
     expect(getMark(l)).toBe('hard');
+  });
+
+  it('сбрасывает все отметки сразу', () => {
+    setMark('gen.a', 'hard');
+    setMark('loc.b', 'known');
+    clearAll();
+    expect(getMark('gen.a')).toBeUndefined();
+    expect(getMark('loc.b')).toBeUndefined();
   });
 
   it('переживает повреждённые данные в хранилище', () => {
