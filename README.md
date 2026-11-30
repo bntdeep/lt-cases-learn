@@ -70,6 +70,10 @@ src/views/                 главная таблица, страница па�
 tests/                     эталонные парадигмы + проверка покрытия и уникальности
 ```
 
-## GitHub Pages (позже)
+## GitHub Pages
+
+Сайт: https://bntdeep.github.io/lt-cases-learn/ — обновляется сам при каждом push в `main` (`.github/workflows/pages.yml`: `npm test` → `npm run build` → деплой `dist/`). Если тесты падают, деплой не происходит.
+
+`scan.pdf` и `docs/source-table-rotated.jpg` (скан учебника) в репозиторий не входят (`.gitignore`) — лежат только локально.
 
 Сборка (`npm run build`) относительная (`base: './'`) и использует hash-маршруты (`#/case/loc`), поэтому `dist/` работает на любой подпапке без настройки сервера.
