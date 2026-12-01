@@ -96,7 +96,7 @@
     {
       "id": "loc",
       "lt": "Vietininkas",
-      "ru": "Предложный (Местный)",
+      "ru": "Предложный",
       "question": { "ru": "Где? В ком? В чём?", "lt": "Kur? Kame?" },
       "prepositions": [],
       "adjQuestions": {
@@ -107,7 +107,7 @@
     {
       "id": "voc",
       "lt": "Šauksmininkas",
-      "ru": "Звательный (обращение)",
+      "ru": "Звательный",
       "question": { "ru": "Кто?", "lt": "Kas?" },
       "prepositions": [],
       "adjQuestions": null
