@@ -191,6 +191,11 @@ export function renderRefTable({ mode, caseId, view = 'endings', onReorder }: Re
       const href = target.closest<HTMLElement>('tr[data-href]')?.dataset.href;
       if (href) location.hash = href;
     });
+    // Колонка «ед./мн.» закреплена справа от колонки падежей: её отступ = реальная ширина колонки падежей.
+    const caseCell = el.querySelector<HTMLElement>('.casecell');
+    if (caseCell && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => el.style.setProperty('--case-col', `${caseCell.offsetWidth}px`)).observe(caseCell);
+    }
     enableReorder({
       root: el,
       item: 'tbody.case',
