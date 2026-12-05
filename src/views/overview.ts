@@ -38,14 +38,16 @@ export function renderOverview(): HTMLElement {
   return h(
     'main',
     { class: 'page overview' },
-    h('header', { class: 'home-head' }, h('h1', null, 'Литовские падежи'), h('p', { class: 'lead' }, table.meta.intro)),
+    h('header', { class: 'home-head' }, h('h1', null, 'Литовские падежи')),
     h(
       'div',
       { class: 'overview-bar' },
       seg,
-      h('span', { class: 'overview-stat' }, h('span', null, 'Знаю ', h('b', null, String(total.known)), ` из ${total.total}`), bar),
       total.hard > 0 && h('a', { class: 'btn hard-link', href: '#/hard' }, `Повторить трудные: ${total.hard} →`),
-      settingsMenu(),
+      settingsMenu([], () => [
+        h('p', null, table.meta.intro),
+        h('span', { class: 'overview-stat' }, h('span', null, 'Знаю ', h('b', null, String(total.known)), ` из ${total.total}`), bar),
+      ]),
     ),
     wrap,
     h(

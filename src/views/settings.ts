@@ -44,7 +44,7 @@ export function globalItems(): SettingsItem[] {
 }
 
 /** Шестерёнка с выпадающей панелью. `extra` — пункты конкретного экрана, они идут сверху. */
-export function settingsMenu(extra: SettingsItem[] = []): HTMLElement {
+export function settingsMenu(extra: SettingsItem[] = [], info?: () => (Node | string | false | null)[]): HTMLElement {
   const panel = h('div', { class: 'settings-panel', role: 'menu', id: 'settings-panel', hidden: true });
   const gear = h(
     'button',
@@ -72,6 +72,7 @@ export function settingsMenu(extra: SettingsItem[] = []): HTMLElement {
   const open = () => {
     // Состояние пунктов («нечего сбрасывать») считаем в момент открытия, а не при построении страницы.
     panel.replaceChildren(
+      ...(info ? [h('div', { class: 'settings-info' }, ...info())] : []),
       h('div', { class: 'settings-title' }, 'Настройки'),
       ...[...extra, ...globalItems()].map((item) =>
         h(

@@ -298,6 +298,10 @@ body.reordering, body.reordering * { cursor: grabbing !important; user-select: n
   box-shadow: var(--shadow);
 }
 .settings-title { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.settings-info { padding: 10px 10px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft); font-size: 13px; color: var(--muted); }
+.settings-info p { margin: 0 0 10px; }
+.settings-info .overview-stat { justify-content: space-between; }
+.settings-info .bar { width: 120px; }
 .settings-item {
   display: block; width: 100%; text-align: left;
   padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
