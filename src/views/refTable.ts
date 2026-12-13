@@ -191,6 +191,15 @@ export function renderRefTable({ mode, caseId, view = 'endings', onReorder }: Re
       const href = target.closest<HTMLElement>('tr[data-href]')?.dataset.href;
       if (href) location.hash = href;
     });
+    // Наведение мышью на ячейку/заголовок подсвечивает весь столбец типа (как строка подсвечивается целиком).
+    let hlKey: string | null = null;
+    const setHl = (key: string | null) => {
+      if (key === hlKey) return;
+      hlKey = key;
+      highlightColumn(el, key);
+    };
+    el.addEventListener('mouseover', (e) => setHl((e.target as HTMLElement).closest<HTMLElement>('[data-col]')?.dataset.col ?? null));
+    el.addEventListener('mouseleave', () => setHl(null));
     // Колонка «ед./мн.» закреплена справа от колонки падежей: её отступ = реальная ширина колонки падежей.
     const caseCell = el.querySelector<HTMLElement>('.casecell');
     if (caseCell && typeof ResizeObserver !== 'undefined') {

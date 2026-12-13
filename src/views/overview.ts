@@ -10,7 +10,7 @@ export function renderOverview(): HTMLElement {
   document.title = 'Литовские падежи — таблица и дриллы';
   const total = statsOf(allRows());
 
-  const wrap = h('div', { class: 'table-wrap' });
+  const wrap = h('div', { class: 'table-wrap fit' });
   const viewBtns = new Map<TableView, HTMLElement>();
   const draw = () => {
     const view = getTableView();

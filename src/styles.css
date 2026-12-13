@@ -196,6 +196,15 @@ table.ref {
 .ref tbody.case tr.pl td, .ref tbody.case .casecell { border-bottom: 1px solid var(--line); }
 .ref tbody.case:last-child tr.pl td, .ref tbody.case:last-child .casecell { border-bottom: 0; }
 
+.table-wrap.fit { width: fit-content; max-width: 100%; }
+.table-wrap.fit table.ref { width: auto; }
+
+/* главная: плотные колонки — зазор между окончаниями 2×5px вместо 2×10px */
+.ref-full th, .ref-full td { padding-left: 5px; padding-right: 5px; }
+.ref-full thead .corner { min-width: 0; padding-left: 20px; }
+.ref.ref-full .casecell { min-width: 0; padding: 8px 6px 8px 20px; }
+.ref-full .num { width: 1px; padding-left: 6px; padding-right: 6px; }
+
 /* закреплённые колонки (падеж + число) — видны при прокрутке вправо */
 .ref-full .casecell, .ref-full thead .corner { position: sticky; left: 0; z-index: 2; }
 .ref-full .num { position: sticky; left: var(--case-col, 130px); z-index: 2; background: var(--panel); }
@@ -238,6 +247,8 @@ body.reordering, body.reordering * { cursor: grabbing !important; user-select: n
 .ref-full tbody.case:hover .casecell { background: var(--panel-2); }
 .ref-full tbody.case tr[data-href]:hover td:not(.casecell) { background-image: linear-gradient(var(--hover), var(--hover)); }
 .ref td.hl, .ref th.hl { background-image: linear-gradient(var(--hl), var(--hl)); }
+/* пересечение подсвеченного столбца и строки под курсором — оба слоя */
+.ref-full tbody.case tr[data-href]:hover td.hl { background-image: linear-gradient(var(--hl), var(--hl)), linear-gradient(var(--hover), var(--hover)); }
 
 .ref-words td.wordcell { white-space: nowrap; }
 .ref td.wordcell .end { font-weight: 700; }
