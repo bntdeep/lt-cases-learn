@@ -13,9 +13,12 @@ export function renderOverview(): HTMLElement {
   const wrap = h('div', { class: 'table-wrap fit' });
   const viewBtns = new Map<TableView, HTMLElement>();
   const seg = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Что показывать в таблице' });
+  // Всё, что раньше стояло строкой над таблицей, живёт теперь в пустой левой верхней части шапки.
+  const hardLink = total.hard > 0 && h('a', { class: 'btn hard-link', href: '#/hard', title: 'Повторить трудные' }, `Трудные: ${total.hard} →`);
+  const cornerTools = h('div', { class: 'corner-tools' }, seg, hardLink);
   const draw = () => {
     const view = getTableView();
-    wrap.replaceChildren(renderRefTable({ mode: 'full', view, corner: seg }));
+    wrap.replaceChildren(renderRefTable({ mode: 'full', view, corner: cornerTools }));
     for (const [v, btn] of viewBtns) btn.setAttribute('aria-pressed', String(v === view));
   };
   for (const [v, label, title] of [
@@ -42,16 +45,16 @@ export function renderOverview(): HTMLElement {
     'main',
     { class: 'page overview' },
     h('h1', { class: 'visually-hidden' }, 'Литовские падежи'),
+    // Шестерёнка — вне прокручиваемой обёртки: иначе её выпадающую панель обрежет overflow таблицы.
     h(
       'div',
-      { class: 'overview-bar' },
-      total.hard > 0 && h('a', { class: 'btn hard-link', href: '#/hard' }, `Повторить трудные: ${total.hard} →`),
+      { class: 'table-holder' },
+      wrap,
       settingsMenu([], () => [
         h('p', null, table.meta.intro),
         h('span', { class: 'overview-stat' }, h('span', null, 'Знаю ', h('b', null, String(total.known)), ` из ${total.total}`), bar),
       ]),
     ),
-    wrap,
     h(
       'footer',
       { class: 'page-foot about' },
