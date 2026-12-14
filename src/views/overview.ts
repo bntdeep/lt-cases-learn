@@ -12,20 +12,23 @@ export function renderOverview(): HTMLElement {
 
   const wrap = h('div', { class: 'table-wrap fit' });
   const viewBtns = new Map<TableView, HTMLElement>();
+  const seg = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Что показывать в таблице' });
   const draw = () => {
     const view = getTableView();
-    wrap.replaceChildren(renderRefTable({ mode: 'full', view }));
+    wrap.replaceChildren(renderRefTable({ mode: 'full', view, corner: seg }));
     for (const [v, btn] of viewBtns) btn.setAttribute('aria-pressed', String(v === view));
   };
-  const seg = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Что показывать в таблице' });
   for (const [v, label, title] of [
     ['endings', 'Окончания', 'Только окончания, как на скане'],
     ['words', 'Слова', 'Сквозные слова целиком: окончание выделено'],
   ] as [TableView, string, string][]) {
     const btn = h('button', { class: 'btn toggle', type: 'button', title }, label);
+    // Режимов два, поэтому клик по любому пункту — в том числе по активному — переключает на другой.
     btn.addEventListener('click', () => {
-      setTableView(v);
-      draw();
+      const refocus = document.activeElement === btn;
+      setTableView(getTableView() === 'endings' ? 'words' : 'endings');
+      draw(); // таблица перерисована целиком — переключатель переехал в новую шапку и потерял фокус
+      if (refocus) btn.focus();
     });
     viewBtns.set(v, btn);
     seg.append(btn);
@@ -38,11 +41,10 @@ export function renderOverview(): HTMLElement {
   return h(
     'main',
     { class: 'page overview' },
-    h('header', { class: 'home-head' }, h('h1', null, 'Литовские падежи')),
+    h('h1', { class: 'visually-hidden' }, 'Литовские падежи'),
     h(
       'div',
       { class: 'overview-bar' },
-      seg,
       total.hard > 0 && h('a', { class: 'btn hard-link', href: '#/hard' }, `Повторить трудные: ${total.hard} →`),
       settingsMenu([], () => [
         h('p', null, table.meta.intro),
@@ -56,7 +58,7 @@ export function renderOverview(): HTMLElement {
       h(
         'p',
         { class: 'hint' },
-        'Нажмите на строку падежа — откроется страница дрилла: одно и то же слово на каждый тип во всех падежах, вопросы падежа и предлоги. Переключатель «Окончания / Слова» над таблицей показывает либо только окончания, либо слова целиком. ',
+        'Нажмите на строку падежа — откроется страница дрилла: одно и то же слово на каждый тип во всех падежах, вопросы падежа и предлоги. Переключатель «Окончания / Слова» в левом верхнем углу таблицы показывает либо только окончания, либо слова целиком (клик по любому пункту переключает режим). ',
         'Падежи можно переставлять: потяните за название падежа вверх или вниз (с клавиатуры — Alt + ↑/↓ на значке ⋮⋮), порядок запомнится; вернуть исходный можно в настройках ⚙. ',
         'На страницах дриллов отмечайте строки «знаю / не знаю» — трудные соберутся в отдельную колоду. ',
         'Подсвеченные ',

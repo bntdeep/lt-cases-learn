@@ -82,11 +82,13 @@ export interface RefTableOptions {
   caseId?: CaseInfo['id'];
   /** full: окончания или слова целиком. */
   view?: TableView;
+  /** full: элемент в левом верхнем углу шапки (переключатель режима). */
+  corner?: Node;
   /** full: вызывается, когда пользователь переставил падежи (новый порядок id). */
   onReorder?: (ids: string[]) => void;
 }
 
-export function renderRefTable({ mode, caseId, view = 'endings', onReorder }: RefTableOptions): HTMLElement {
+export function renderRefTable({ mode, caseId, view = 'endings', corner, onReorder }: RefTableOptions): HTMLElement {
   const cols = columns();
   const full = mode === 'full';
   const showWords = full && view === 'words';
@@ -97,7 +99,12 @@ export function renderRefTable({ mode, caseId, view = 'endings', onReorder }: Re
     h(
       'tr',
       null,
-      h('th', { class: 'corner', rowspan: 3, colspan: full ? 2 : 1 }, full ? ['Linksnis', h('br'), h('span', { class: 'ru-sub' }, 'Падеж')] : 'Число'),
+      h(
+        'th',
+        { class: 'corner', rowspan: 3, colspan: full ? 2 : 1 },
+        full && corner,
+        full ? ['Linksnis', h('br'), h('span', { class: 'ru-sub' }, 'Падеж')] : 'Число',
+      ),
       CATEGORIES.map((c) =>
         h(
           'th',

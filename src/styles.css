@@ -112,9 +112,7 @@ h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -0.015em; }
 .btn.small { min-height: 28px; padding: 0 10px; font-size: 12px; }
 
 /* ── главная: шапка ────────────────────────────────────────────── */
-.home-head { max-width: 62ch; margin-bottom: 22px; }
-.home-head h1 { font-size: 34px; font-weight: 750; letter-spacing: -0.025em; }
-.home-head .lead { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .lead { margin: 8px 0 4px; color: var(--muted); max-width: 70ch; }
 .hint { margin: 4px 0 12px; color: var(--muted); font-size: 13px; max-width: 76ch; }
@@ -204,6 +202,11 @@ table.ref {
 .ref-full thead .corner { min-width: 0; padding-left: 20px; }
 .ref.ref-full .casecell { min-width: 0; padding: 8px 6px 8px 20px; }
 .ref-full .num { width: 1px; padding-left: 6px; padding-right: 6px; }
+
+/* переключатель «Окончания / Слова» — в пустой левой верхней части шапки */
+.ref-full thead .corner .segmented { position: absolute; top: 10px; left: 14px; padding: 2px; border-radius: 9px; text-transform: none; letter-spacing: 0; }
+.ref-full thead .corner .segmented .btn { min-height: 26px; padding: 0 8px; font-size: 12px; border-radius: 7px; }
+@media (hover: none) { .ref-full thead .corner .segmented .btn { min-height: 34px; } }
 
 /* закреплённые колонки (падеж + число) — видны при прокрутке вправо */
 .ref-full .casecell, .ref-full thead .corner { position: sticky; left: 0; z-index: 2; }
@@ -468,7 +471,7 @@ button.reveal:focus-visible { outline: 2px solid var(--focus); outline-offset: 3
 /* ── мобильные ─────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .page { padding: 18px 14px 48px; }
-  .home-head h1, .hero h1 { font-size: 27px; }
+  .hero h1 { font-size: 27px; }
   .topbar { margin: -18px -14px 18px; padding: 8px 14px; }
   .btn { min-height: 40px; }
   .segmented .btn { min-height: 36px; }
