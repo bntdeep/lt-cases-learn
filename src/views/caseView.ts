@@ -113,6 +113,7 @@ export function renderCase(route: Extract<Route, { name: 'case' }>): HTMLElement
           h('span', { class: `prep${p.handwritten ? ' hw' : ''}`, title: p.handwritten ? 'Дописано от руки на скане' : undefined }, h('b', null, p.lt), ' ', p.ru),
         ),
       ),
+    h('p', { class: 'stress-note' }, 'Знак над буквой — ударение, как в литовских словарях: ´ ` ~ (вид знака — тон слога; главное — где он стоит). Ударения взяты с kirtis.info; если у формы два допустимых ударения, знак не ставится.'),
   );
 
   // ── прогресс ──────────────────────────────────────────────────

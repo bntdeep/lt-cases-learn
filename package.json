@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "forms": "vite-node scripts/print-forms.ts"
+    "forms": "vite-node scripts/print-forms.ts",
+    "stress": "vite-node scripts/fetch-stress.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

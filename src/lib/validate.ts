@@ -81,6 +81,11 @@ export function validateWords(table: TableData, words: WordSet): Issue[] {
       }
       if (!LT_WORD.test(w.w)) err(where, 'слово должно быть строчными литовскими буквами');
       if (!w.ru?.trim()) err(where, 'нет перевода ru');
+      for (const caseId of CASE_IDS) {
+        if (!hasCase(table, category, caseId)) continue;
+        const pair = w.ruCases?.[caseId];
+        if (!pair || pair.length !== 2 || pair.some((s) => !s?.trim())) err(where, `нет перевода ruCases.${caseId} [ед., мн.]`);
+      }
 
       try {
         for (const caseId of CASE_IDS) {

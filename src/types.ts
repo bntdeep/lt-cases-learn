@@ -58,8 +58,10 @@ export interface TableData {
 export interface DrillWord {
   /** Словарная форма (именительный ед. ч.). */
   w: string;
-  /** Перевод. */
+  /** Перевод (словарная форма). */
   ru: string;
+  /** Перевод в каждом падеже: [ед., мн.]. У прилагательных нет звательного. */
+  ruCases?: Partial<Record<CaseId, [string, string]>>;
   /** Основа, если её нельзя вывести отрезанием окончания (duktė → dukt). */
   stem?: string;
   /** Какой из вариантов окончания взять в клетке «-ių/-ų» или «-i, -y» (с нуля); в клетках с одним вариантом игнорируется. */
@@ -80,6 +82,12 @@ export interface DrillFile {
   /** Короткое пояснение падежа — показывается в шапке страницы. */
   intro: string;
 }
+
+/**
+ * Ударения из kirtis.info (src/data/stress.json, собирает `npm run stress`):
+ * категория → тип → падеж → [ед., мн.]; форма со знаком ударения (´ ` ~) или null, если ударение не найдено.
+ */
+export type StressData = Record<Category, Record<string, Partial<Record<CaseId, [string | null, string | null]>>>>;
 
 /** Сквозные слова: по одному на тип, одни и те же во всех падежах (src/data/words.json). */
 export interface WordSet {

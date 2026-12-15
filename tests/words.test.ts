@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { table, words } from '../src/data';
 import { buildRow } from '../src/lib/rows';
+import { plainOf } from '../src/lib/stress';
 import { CASE_IDS } from '../src/types';
 
 const form = (typeId: string, caseId: (typeof CASE_IDS)[number], num: 'sg' | 'pl') => {
   const r = buildRow(table, 'noun', caseId, typeId, num, words.noun[typeId]!);
-  return r.right.stem + r.right.end;
+  return plainOf(r.right.stem + r.right.end); // формы сверяем без знаков ударения
 };
 
 // Эталон — таблица склонения единственного числа, которую дал пользователь (картинка с готовыми словами),

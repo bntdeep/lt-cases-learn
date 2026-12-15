@@ -37,6 +37,14 @@ function columns(): Col[] {
   return cols;
 }
 
+/** Словарная форма слова типа — с ударением, как в строках дрилла. */
+function lemmaOf(category: Category, typeId: string): string | undefined {
+  const w = words[category][typeId];
+  if (!w) return undefined;
+  const p = buildRow(table, category, 'nom', typeId, 'sg', w).right;
+  return p.stem + p.end;
+}
+
 function colClass(col: Col): string {
   return `${col.groupStart ? 'gs ' : ''}${col.catStart ? 'cs ' : ''}g-${col.type.gender}`;
 }
@@ -148,7 +156,7 @@ export function renderRefTable({ mode, caseId, view = 'endings', corner, onReord
           },
           h('span', { class: 'lbl' }, col.type.label),
           showWords
-            ? h('span', { class: 'ex word', title: words[col.category][col.type.id]?.ru }, words[col.category][col.type.id]?.w)
+            ? h('span', { class: 'ex word', title: words[col.category][col.type.id]?.ru }, lemmaOf(col.category, col.type.id))
             : col.type.example && h('span', { class: 'ex' }, col.type.example.lt),
         ),
       ),

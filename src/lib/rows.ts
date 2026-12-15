@@ -1,5 +1,7 @@
 import type { Category, CaseId, DrillWord, Gender, NumberId, TableData, WordSet } from '../types';
+import { stress } from '../data';
 import { derive, splitForm } from './endings';
+import { applyStress } from './stress';
 
 /** Слово, разбитое на основу и подсвечиваемое окончание. */
 export interface Part {
@@ -44,8 +46,9 @@ export function buildRow(
   if (!type) throw new Error(`Неизвестный тип «${typeId}»`);
 
   const right = derive(cat, typeId, caseId, num, w);
+  const accent = (c: CaseId, n: NumberId) => stress[category]?.[typeId]?.[c]?.[n === 'sg' ? 0 : 1];
   const endingLabel = type.label.replace('(i)', right.soft ? 'i' : '');
-  const lemma = splitForm(right.stem, w.w);
+  const lemma = applyStress(splitForm(right.stem, w.w), accent('nom', 'sg'));
 
   let left: Part | null;
   if (caseId === 'nom') {
@@ -58,7 +61,7 @@ export function buildRow(
       pick: 0,
       form: w.nomPl !== undefined ? { pl: w.nomPl } : undefined,
     });
-    left = splitForm(nomPl.stem, nomPl.form);
+    left = applyStress(splitForm(nomPl.stem, nomPl.form), accent('nom', 'pl'));
   }
 
   return {
@@ -71,9 +74,9 @@ export function buildRow(
     genderRu: GENDER_RU[type.gender],
     endingLabel,
     word: w.w,
-    ru: w.ru,
+    ru: w.ruCases?.[caseId]?.[num === 'sg' ? 0 : 1] ?? w.ru,
     left,
-    right: splitForm(right.stem, right.form),
+    right: applyStress(splitForm(right.stem, right.form), accent(caseId, num)),
     soft: right.soft,
   };
 }

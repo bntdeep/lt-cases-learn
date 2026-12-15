@@ -1,0 +1,462 @@
+{
+  "noun": {
+    "m-as": {
+      "nom": [
+        "bánkas",
+        "bánkai"
+      ],
+      "gen": [
+        "bánko",
+        "bánkų"
+      ],
+      "dat": [
+        "bánkui",
+        "bánkams"
+      ],
+      "acc": [
+        "bánką",
+        "bánkus"
+      ],
+      "ins": [
+        "bánku",
+        "bánkais"
+      ],
+      "loc": [
+        "bánke",
+        "bánkuose"
+      ],
+      "voc": [
+        "bánke",
+        "bánkai"
+      ]
+    },
+    "m-ias": {
+      "nom": [
+        "kẽlias",
+        null
+      ],
+      "gen": [
+        "kẽlio",
+        null
+      ],
+      "dat": [
+        "kẽliui",
+        null
+      ],
+      "acc": [
+        "kẽlią",
+        "keliùs"
+      ],
+      "ins": [
+        "keliù",
+        null
+      ],
+      "loc": [
+        null,
+        null
+      ],
+      "voc": [
+        "kẽli",
+        null
+      ]
+    },
+    "m-is": {
+      "nom": [
+        "brólis",
+        "bróliai"
+      ],
+      "gen": [
+        "brólio",
+        "brólių"
+      ],
+      "dat": [
+        "bróliui",
+        "bróliams"
+      ],
+      "acc": [
+        "brólį",
+        "brólius"
+      ],
+      "ins": [
+        "bróliu",
+        "bróliais"
+      ],
+      "loc": [
+        "brólyje",
+        "bróliuose"
+      ],
+      "voc": [
+        "bróli",
+        "bróliai"
+      ]
+    },
+    "m-ys": {
+      "nom": [
+        "obuolỹs",
+        "obuoliaĩ"
+      ],
+      "gen": [
+        "óbuolio",
+        "obuolių̃"
+      ],
+      "dat": [
+        "óbuoliui",
+        "obuoliáms"
+      ],
+      "acc": [
+        "óbuolį",
+        "óbuolius"
+      ],
+      "ins": [
+        "óbuoliu",
+        "obuoliaĩs"
+      ],
+      "loc": [
+        "obuolyjè",
+        "obuoliuosè"
+      ],
+      "voc": [
+        "obuolỹ",
+        "obuoliaĩ"
+      ]
+    },
+    "m-us": {
+      "nom": [
+        "sūnùs",
+        "sū́nūs"
+      ],
+      "gen": [
+        "sūnaũs",
+        "sūnų̃"
+      ],
+      "dat": [
+        "sū́nui",
+        "sūnùms"
+      ],
+      "acc": [
+        "sū́nų",
+        "sū́nus"
+      ],
+      "ins": [
+        "sūnumì",
+        "sūnumìs"
+      ],
+      "loc": [
+        "sūnujè",
+        "sūnuosè"
+      ],
+      "voc": [
+        "sūnaũ",
+        "sū́nūs"
+      ]
+    },
+    "m-uo": {
+      "nom": [
+        "akmuõ",
+        "ãkmenys"
+      ],
+      "gen": [
+        "akmeñs",
+        "akmenų̃"
+      ],
+      "dat": [
+        null,
+        "akmenìms"
+      ],
+      "acc": [
+        null,
+        "ãkmenis"
+      ],
+      "ins": [
+        null,
+        "akmenimìs"
+      ],
+      "loc": [
+        null,
+        "akmenysè"
+      ],
+      "voc": [
+        "akmeniẽ",
+        "ãkmenys"
+      ]
+    },
+    "f-a": {
+      "nom": [
+        "morkà",
+        "mõrkos"
+      ],
+      "gen": [
+        "mõrkos",
+        "mõrkų"
+      ],
+      "dat": [
+        "mõrkai",
+        "mõrkoms"
+      ],
+      "acc": [
+        "mõrką",
+        "morkàs"
+      ],
+      "ins": [
+        "morkà",
+        "mõrkomis"
+      ],
+      "loc": [
+        "mõrkoje",
+        "mõrkose"
+      ],
+      "voc": [
+        "mõrka",
+        "mõrkos"
+      ]
+    },
+    "f-e": {
+      "nom": [
+        "kavìnė",
+        "kavìnės"
+      ],
+      "gen": [
+        "kavìnės",
+        "kavìnių"
+      ],
+      "dat": [
+        "kavìnei",
+        "kavìnėms"
+      ],
+      "acc": [
+        "kavìnę",
+        "kavinès"
+      ],
+      "ins": [
+        "kavinè",
+        "kavìnėmis"
+      ],
+      "loc": [
+        "kavìnėje",
+        "kavìnėse"
+      ],
+      "voc": [
+        "kavìne",
+        "kavìnės"
+      ]
+    },
+    "f-is": {
+      "nom": [
+        "pilìs",
+        "pìlys"
+      ],
+      "gen": [
+        "piliẽs",
+        "pilių̃"
+      ],
+      "dat": [
+        "pìliai",
+        "pilìms"
+      ],
+      "acc": [
+        "pìlį",
+        "pilìs"
+      ],
+      "ins": [
+        "pilimì",
+        "pilimìs"
+      ],
+      "loc": [
+        "pilyjè",
+        "pilysè"
+      ],
+      "voc": [
+        "piliẽ",
+        "pìlys"
+      ]
+    },
+    "f-uo": {
+      "nom": [
+        "sesuõ",
+        "sẽserys"
+      ],
+      "gen": [
+        "seser̃s",
+        "seserų̃"
+      ],
+      "dat": [
+        "sẽseriai",
+        "seserìms"
+      ],
+      "acc": [
+        "sẽserį",
+        "sẽseris"
+      ],
+      "ins": [
+        "seserimì",
+        "seserimìs"
+      ],
+      "loc": [
+        "seseryjè",
+        "seserysè"
+      ],
+      "voc": [
+        "seseriẽ",
+        "sẽserys"
+      ]
+    }
+  },
+  "adj": {
+    "m-as": {
+      "nom": [
+        "gẽras",
+        "gerì"
+      ],
+      "gen": [
+        "gẽro",
+        "gerų̃"
+      ],
+      "dat": [
+        "gerám",
+        "geríems"
+      ],
+      "acc": [
+        "gẽrą",
+        "gerùs"
+      ],
+      "ins": [
+        "gerù",
+        "geraĩs"
+      ],
+      "loc": [
+        "geramè",
+        "geruosè"
+      ]
+    },
+    "m-is": {
+      "nom": [
+        "medìnis",
+        "medìniai"
+      ],
+      "gen": [
+        "medìnio",
+        "medìnių"
+      ],
+      "dat": [
+        "medìniam",
+        "medìniams"
+      ],
+      "acc": [
+        "medìnį",
+        "mediniùs"
+      ],
+      "ins": [
+        "mediniù",
+        "medìniais"
+      ],
+      "loc": [
+        "medìniame",
+        "medìniuose"
+      ]
+    },
+    "m-us": {
+      "nom": [
+        "gražùs",
+        "grãžūs"
+      ],
+      "gen": [
+        "gražaũs",
+        "gražių̃"
+      ],
+      "dat": [
+        "gražiám",
+        "gražíems"
+      ],
+      "acc": [
+        "grãžų",
+        "gražiùs"
+      ],
+      "ins": [
+        "gražiù",
+        "gražiaĩs"
+      ],
+      "loc": [
+        "gražiamè",
+        "gražiuosè"
+      ]
+    },
+    "f-a": {
+      "nom": [
+        "gerà",
+        "gẽros"
+      ],
+      "gen": [
+        "gerõs",
+        "gerų̃"
+      ],
+      "dat": [
+        "gẽrai",
+        "geróms"
+      ],
+      "acc": [
+        "gẽrą",
+        "geràs"
+      ],
+      "ins": [
+        "gerà",
+        "geromìs"
+      ],
+      "loc": [
+        "gerojè",
+        "gerosè"
+      ]
+    },
+    "f-e": {
+      "nom": [
+        "medìnė",
+        "medìnės"
+      ],
+      "gen": [
+        "medìnės",
+        "medìnių"
+      ],
+      "dat": [
+        "medìnei",
+        "medìnėms"
+      ],
+      "acc": [
+        "medìnę",
+        "medinès"
+      ],
+      "ins": [
+        "medinè",
+        "medìnėmis"
+      ],
+      "loc": [
+        "medìnėje",
+        "medìnėse"
+      ]
+    },
+    "f-i": {
+      "nom": [
+        "gražì",
+        "grãžios"
+      ],
+      "gen": [
+        "gražiõs",
+        "gražių̃"
+      ],
+      "dat": [
+        "grãžiai",
+        "gražióms"
+      ],
+      "acc": [
+        "grãžią",
+        "gražiàs"
+      ],
+      "ins": [
+        "gražià",
+        "gražiomìs"
+      ],
+      "loc": [
+        "gražiojè",
+        "gražiosè"
+      ]
+    }
+  }
+}
